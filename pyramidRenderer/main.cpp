@@ -1,17 +1,31 @@
 #include <iostream>
+#include <limits>
 
 int main(void)
 {
-	int n;
-	std::cout << "Enter a pyramid height between 3 - 8: ";
-	std::cin >> n;
 
-	// 1 - Write first spaces
-	// 2 - Write bricks and spaces inside the pyramid
-	// 3 - Write last spaces
-	// 4 - Write space that is 11 - n width
-	// 5 - Go to step 1 (do it 3 times)
-	// 6 - Use "\n" to go the next line
+	int n;
+	bool isValid = true;
+
+	// Input validation
+	do
+	{
+		isValid = true;
+		std::cout << "Enter a pyramid height between 3 - 8: ";
+		std::cin >> n;
+		if (std::cin.eof())
+		{
+			std::cout << "EOF detected. Exiting from the program.\n";
+			return 1;
+		}
+		if (std::cin.fail() || std::cin.peek() != '\n')
+		{
+			std::cin.clear();
+			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+			isValid = false;
+		}
+	} while (isValid == false || n < 3 || n > 8);
+
 
     // Line count
 	for (int i = 0; i < n; i++)
